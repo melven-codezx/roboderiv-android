@@ -1,0 +1,44 @@
+name: Android CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Compilar APK (Kotlin)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: JDK 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Gradle
+        uses: gradle/actions/setup-gradle@v3
+
+      - name: Compilar APK debug
+        run: ./gradlew assembleDebug --stacktrace
+
+      - name: Compilar APK release (unsigned)
+        run: ./gradlew assembleRelease --stacktrace
+
+      - name: Upload APK debug
+        uses: actions/upload-artifact@v4
+        with:
+          name: RoboDeriv-debug
+          path: app/build/outputs/apk/debug/*.apk
+
+      - name: Upload APK release
+        uses: actions/upload-artifact@v4
+        with:
+          name: RoboDeriv-release
+          path: app/build/outputs/apk/release/*.apk
