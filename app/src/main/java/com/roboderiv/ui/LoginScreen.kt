@@ -54,7 +54,7 @@ fun LoginScreen(vm: AppViewModel) {
     ) {
         Spacer(Modifier.height(48.dp))
         Image(
-            painter = painterResource(R.mipmap.ic_launcher),
+            painter = painterResource(R.drawable.ic_launcher_flat),
             contentDescription = "RoboDeriv",
             modifier = Modifier
                 .size(112.dp)

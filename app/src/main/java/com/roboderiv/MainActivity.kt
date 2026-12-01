@@ -14,6 +14,7 @@ import com.roboderiv.ui.RoboDerivTheme
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        CrashCatcher.instalar(this)
         setContent {
             RoboDerivTheme {
                 val vm: AppViewModel = viewModel()
