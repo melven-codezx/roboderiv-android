@@ -68,7 +68,7 @@ fun LoginScreen(vm: AppViewModel) {
         OutlinedTextField(
             value = token,
             onValueChange = { token = it },
-            label = { Text("TOKEN API DERIV") },
+            label = { Text("TOKEN API DERIV (pat_…)") },
             singleLine = true,
             visualTransformation = PasswordVisualTransformation(),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
